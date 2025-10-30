@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Primary Colors - Institutional trust and governmental authority */
+  --color-primary: #2c3e50; /* slate-800 */
+  --color-primary-50: #f8fafc; /* slate-50 */
+  --color-primary-100: #f1f5f9; /* slate-100 */
+  --color-primary-200: #e2e8f0; /* slate-200 */
+  --color-primary-300: #cbd5e1; /* slate-300 */
+  --color-primary-400: #94a3b8; /* slate-400 */
+  --color-primary-500: #64748b; /* slate-500 */
+  --color-primary-600: #475569; /* slate-600 */
+  --color-primary-700: #334155; /* slate-700 */
+  --color-primary-800: #2c3e50; /* slate-800 */
+  --color-primary-900: #0f172a; /* slate-900 */
+
+  /* Secondary Colors - Supporting navigation and secondary actions */
+  --color-secondary: #34495e; /* slate-700 */
+  --color-secondary-50: #f8fafc; /* slate-50 */
+  --color-secondary-100: #f1f5f9; /* slate-100 */
+  --color-secondary-200: #e2e8f0; /* slate-200 */
+  --color-secondary-300: #cbd5e1; /* slate-300 */
+  --color-secondary-400: #94a3b8; /* slate-400 */
+  --color-secondary-500: #64748b; /* slate-500 */
+  --color-secondary-600: #475569; /* slate-600 */
+  --color-secondary-700: #34495e; /* slate-700 */
+  --color-secondary-800: #1e293b; /* slate-800 */
+  --color-secondary-900: #0f172a; /* slate-900 */
+
+  /* Accent Colors - Urgent actions and important notifications */
+  --color-accent: #e67e22; /* orange-600 */
+  --color-accent-50: #fff7ed; /* orange-50 */
+  --color-accent-100: #ffedd5; /* orange-100 */
+  --color-accent-200: #fed7aa; /* orange-200 */
+  --color-accent-300: #fdba74; /* orange-300 */
+  --color-accent-400: #fb923c; /* orange-400 */
+  --color-accent-500: #f97316; /* orange-500 */
+  --color-accent-600: #e67e22; /* orange-600 */
+  --color-accent-700: #c2410c; /* orange-700 */
+  --color-accent-800: #9a3412; /* orange-800 */
+  --color-accent-900: #7c2d12; /* orange-900 */
+
+  /* Background Colors */
+  --color-background: #ffffff; /* white */
+  --color-surface: #f8f9fa; /* gray-50 */
+
+  /* Text Colors */
+  --color-text-primary: #2c3e50; /* slate-800 */
+  --color-text-secondary: #7f8c8d; /* gray-500 */
+
+  /* Status Colors */
+  --color-success: #27ae60; /* green-600 */
+  --color-success-50: #f0fdf4; /* green-50 */
+  --color-success-100: #dcfce7; /* green-100 */
+  --color-success-200: #bbf7d0; /* green-200 */
+  --color-success-300: #86efac; /* green-300 */
+  --color-success-400: #4ade80; /* green-400 */
+  --color-success-500: #22c55e; /* green-500 */
+  --color-success-600: #27ae60; /* green-600 */
+  --color-success-700: #15803d; /* green-700 */
+  --color-success-800: #166534; /* green-800 */
+  --color-success-900: #14532d; /* green-900 */
+
+  --color-warning: #f39c12; /* yellow-500 */
+  --color-warning-50: #fefce8; /* yellow-50 */
+  --color-warning-100: #fef3c7; /* yellow-100 */
+  --color-warning-200: #fde68a; /* yellow-200 */
+  --color-warning-300: #fcd34d; /* yellow-300 */
+  --color-warning-400: #fbbf24; /* yellow-400 */
+  --color-warning-500: #f39c12; /* yellow-500 */
+  --color-warning-600: #d97706; /* yellow-600 */
+  --color-warning-700: #b45309; /* yellow-700 */
+  --color-warning-800: #92400e; /* yellow-800 */
+  --color-warning-900: #78350f; /* yellow-900 */
+
+  --color-error: #e74c3c; /* red-600 */
+  --color-error-50: #fef2f2; /* red-50 */
+  --color-error-100: #fee2e2; /* red-100 */
+  --color-error-200: #fecaca; /* red-200 */
+  --color-error-300: #fca5a5; /* red-300 */
+  --color-error-400: #f87171; /* red-400 */
+  --color-error-500: #ef4444; /* red-500 */
+  --color-error-600: #e74c3c; /* red-600 */
+  --color-error-700: #b91c1c; /* red-700 */
+  --color-error-800: #991b1b; /* red-800 */
+  --color-error-900: #7f1d1d; /* red-900 */
+
+  /* Border Colors */
+  --color-border: #dee2e6; /* gray-300 */
+  --color-border-light: #e5e7eb; /* gray-200 */
+
+  /* Shadow Variables */
+  --shadow-card: 0 2px 8px rgba(44, 62, 80, 0.1);
+  --shadow-modal: 0 10px 25px rgba(44, 62, 80, 0.15);
+}
+
+@layer base {
+  body {
+    font-family: 'Source Sans Pro', sans-serif;
+    color: var(--color-text-primary);
+    background-color: var(--color-background);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  .font-mono {
+    font-family: 'Roboto Mono', monospace;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-3 rounded-lg font-inter font-semibold transition-all duration-300 ease-in-out hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-white px-6 py-3 rounded-lg font-inter font-semibold transition-all duration-300 ease-in-out hover:bg-secondary-800 focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:ring-offset-2;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-white px-6 py-3 rounded-lg font-inter font-semibold transition-all duration-300 ease-in-out hover:bg-accent-700 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2;
+  }
+
+  .card {
+    @apply bg-white rounded-lg border border-border-light;
+    box-shadow: var(--shadow-card);
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 ease-in-out;
+  }
+
+  .text-primary {
+    color: var(--color-text-primary);
+  }
+
+  .text-secondary {
+    color: var(--color-text-secondary);
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 300ms ease-in-out;
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-modal {
+    box-shadow: var(--shadow-modal);
+  }
+}

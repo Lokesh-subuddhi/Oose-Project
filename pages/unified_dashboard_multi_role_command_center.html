@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unified Dashboard - CrimeGuard Pro</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <meta name="description" content="CrimeGuard Pro Unified Dashboard - Personalized command center for citizens, officers, and administrators." />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fcrimeguard6835back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background font-source-sans">
+    <!-- Navigation Header -->
+    <header class="bg-white shadow-card sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <svg class="h-10 w-10 text-primary" viewBox="0 0 40 40" fill="currentColor">
+                            <path d="M20 2L4 8v12c0 11 7.6 21.3 16 24 8.4-2.7 16-13 16-24V8L20 2zm-2 28l-6-6 1.4-1.4L18 27.2l8.6-8.6L28 20l-10 10z"/>
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <h1 class="text-xl font-inter font-bold text-primary">CrimeGuard Pro</h1>
+                        <p class="text-xs text-text-secondary">Justice Made Accessible</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="homepage_government_technology_platform.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-md text-sm transition-smooth">Home</a>
+                        <a href="authentication_gateway.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-md text-sm transition-smooth">Login</a>
+                        <a href="unified_dashboard_multi_role_command_center.html" class="text-primary font-semibold px-3 py-2 rounded-md text-sm">Dashboard</a>
+                        <a href="case_management_hub.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-md text-sm transition-smooth">Cases</a>
+                        <a href="document_center_secure_file_management.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-md text-sm transition-smooth">Documents</a>
+                        <a href="analytics_reports_data_driven_insights.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-md text-sm transition-smooth">Reports</a>
+                    </div>
+                </div>
+
+                <!-- User Profile & Notifications -->
+                <div class="flex items-center space-x-4">
+                    <!-- Notifications -->
+                    <div class="relative">
+                        <button class="text-text-secondary hover:text-primary transition-smooth" onclick="toggleNotifications()">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                            </svg>
+                            <span class="absolute -top-1 -right-1 bg-error text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                        </button>
+                    </div>
+
+                    <!-- User Menu -->
+                    <div class="relative">
+                        <button class="flex items-center text-text-secondary hover:text-primary transition-smooth" onclick="toggleUserMenu()">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="User Avatar" class="w-8 h-8 rounded-full object-cover mr-2" loading="lazy" onerror="this.src='https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                            <span class="text-sm font-semibold">Officer Johnson</span>
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Mobile menu button -->
+                    <div class="md:hidden">
+                        <button type="button" class="text-text-secondary hover:text-primary focus:outline-none focus:text-primary" onclick="toggleMobileMenu()">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div id="mobile-menu" class="md:hidden hidden">
+                <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-surface border-t border-border-light">
+                    <a href="homepage_government_technology_platform.html" class="text-text-secondary hover:text-primary block px-3 py-2 rounded-md text-base transition-smooth">Home</a>
+                    <a href="authentication_gateway.html" class="text-text-secondary hover:text-primary block px-3 py-2 rounded-md text-base transition-smooth">Login</a>
+                    <a href="unified_dashboard_multi_role_command_center.html" class="text-primary font-semibold block px-3 py-2 rounded-md text-base">Dashboard</a>
+                    <a href="case_management_hub.html" class="text-text-secondary hover:text-primary block px-3 py-2 rounded-md text-base transition-smooth">Cases</a>
+                    <a href="document_center_secure_file_management.html" class="text-text-secondary hover:text-primary block px-3 py-2 rounded-md text-base transition-smooth">Documents</a>
+                    <a href="analytics_reports_data_driven_insights.html" class="text-text-secondary hover:text-primary block px-3 py-2 rounded-md text-base transition-smooth">Reports</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Dashboard Header -->
+    <section class="bg-primary text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+                <div>
+                    <h1 class="text-3xl font-inter font-bold mb-2">Welcome back, Officer Johnson</h1>
+                    <p class="text-primary-200 text-lg">Metropolitan Police Department • Badge #4521</p>
+                    <p class="text-primary-300 text-sm mt-1">Last login: August 4, 2025 at 8:30 AM</p>
+                </div>
+                <div class="mt-6 lg:mt-0 flex flex-col sm:flex-row gap-4">
+                    <button class="bg-white text-primary px-6 py-3 rounded-lg font-inter font-semibold hover:bg-primary-50 transition-smooth inline-flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                        </svg>
+                        Create New FIR
+                    </button>
+                    <button class="border-2 border-white text-white px-6 py-3 rounded-lg font-inter font-semibold hover:bg-white hover:text-primary transition-smooth inline-flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        Quick Report
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Stats -->
+    <section class="py-8 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Active Cases -->
+                <div class="card p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-text-secondary text-sm font-semibold uppercase tracking-wide">Active Cases</p>
+                            <p class="text-3xl font-inter font-bold text-primary mt-2">12</p>
+                            <p class="text-sm text-success mt-1">+2 this week</p>
+                        </div>
+                        <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pending Actions -->
+                <div class="card p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-text-secondary text-sm font-semibold uppercase tracking-wide">Pending Actions</p>
+                            <p class="text-3xl font-inter font-bold text-warning mt-2">5</p>
+                            <p class="text-sm text-warning mt-1">Requires attention</p>
+                        </div>
+                        <div class="w-12 h-12 bg-warning-100 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resolved This Month -->
+                <div class="card p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-text-secondary text-sm font-semibold uppercase tracking-wide">Resolved This Month</p>
+                            <p class="text-3xl font-inter font-bold text-success mt-2">28</p>
+                            <p class="text-sm text-success mt-1">+15% from last month</p>
+                        </div>
+                        <div class="w-12 h-12 bg-success-100 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Performance -->
+                <div class="card p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-text-secondary text-sm font-semibold uppercase tracking-wide">Team Performance</p>
+                            <p class="text-3xl font-inter font-bold text-accent mt-2">94%</p>
+                            <p class="text-sm text-success mt-1">Above department avg</p>
+                        </div>
+                        <div class="w-12 h-12 bg-accent-100 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Dashboard Content -->
+    <section class="py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Priority Cases -->
+                <div class="lg:col-span-2">
+                    <div class="card">
+                        <div class="p-6 border-b border-border-light">
+                            <div class="flex items-center justify-between">
+                                <h2 class="text-xl font-inter font-bold text-primary">Priority Cases</h2>
+                                <div class="flex items-center space-x-2">
+                                    <button class="text-text-secondary hover:text-primary transition-smooth" onclick="toggleFilter()">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                                        </svg>
+                                    </button>
+                                    <a href="case_management_hub.html" class="text-accent font-semibold hover:text-accent-700 transition-smooth">View All →</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <!-- High Priority Case -->
+                            <div class="border border-error-200 bg-error-50 rounded-lg p-4 mb-4">
+                                <div class="flex items-start justify-between">
+                                    <div class="flex-1">
+                                        <div class="flex items-center mb-2">
+                                            <span class="bg-error text-white text-xs px-2 py-1 rounded-full font-semibold mr-3">HIGH PRIORITY</span>
+                                            <span class="text-sm text-text-secondary">FIR #2025-0804-001</span>
+                                        </div>
+                                        <h3 class="text-lg font-inter font-semibold text-primary mb-2">Armed Robbery - Downtown District</h3>
+                                        <p class="text-text-secondary text-sm mb-3">Complainant: Sarah Martinez • Filed: Aug 4, 2025 9:15 AM</p>
+                                        <div class="flex items-center text-sm text-text-secondary">
+                                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                            </svg>
+                                            <span class="mr-4">Main Street & 5th Ave</span>
+                                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                            </svg>
+                                            <span>Due: Aug 6, 2025</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-col space-y-2 ml-4">
+                                        <button class="btn-primary text-sm px-4 py-2">Update FIR</button>
+                                        <button class="text-accent font-semibold text-sm hover:text-accent-700 transition-smooth">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Medium Priority Case -->
+                            <div class="border border-warning-200 bg-warning-50 rounded-lg p-4 mb-4">
+                                <div class="flex items-start justify-between">
+                                    <div class="flex-1">
+                                        <div class="flex items-center mb-2">
+                                            <span class="bg-warning text-white text-xs px-2 py-1 rounded-full font-semibold mr-3">MEDIUM</span>
+                                            <span class="text-sm text-text-secondary">FIR #2025-0803-045</span>
+                                        </div>
+                                        <h3 class="text-lg font-inter font-semibold text-primary mb-2">Vehicle Theft - Residential Area</h3>
+                                        <p class="text-text-secondary text-sm mb-3">Complainant: Michael Chen • Filed: Aug 3, 2025 2:30 PM</p>
+                                        <div class="flex items-center text-sm text-text-secondary">
+                                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                            </svg>
+                                            <span class="mr-4">Oak Street Parking</span>
+                                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                            </svg>
+                                            <span>Due: Aug 8, 2025</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-col space-y-2 ml-4">
+                                        <button class="btn-secondary text-sm px-4 py-2">Update FIR</button>
+                                        <button class="text-accent font-semibold text-sm hover:text-accent-700 transition-smooth">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Normal Priority Case -->
+                            <div class="border border-border-light bg-white rounded-lg p-4">
+                                <div class="flex items-start justify-between">
+                                    <div class="flex-1">
+                                        <div class="flex items-center mb-2">
+                                            <span class="bg-primary text-white text-xs px-2 py-1 rounded-full font-semibold mr-3">NORMAL</span>
+                                            <span class="text-sm text-text-secondary">FIR #2025-0802-089</span>
+                                        </div>
+                                        <h3 class="text-lg font-inter font-semibold text-primary mb-2">Property Damage - Commercial</h3>
+                                        <p class="text-text-secondary text-sm mb-3">Complainant: Lisa Thompson • Filed: Aug 2, 2025 11:45 AM</p>
+                                        <div class="flex items-center text-sm text-text-secondary">
+                                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                            </svg>
+                                            <span class="mr-4">Business District</span>
+                                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                            </svg>
+                                            <span>Due: Aug 10, 2025</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-col space-y-2 ml-4">
+                                        <button class="btn-accent text-sm px-4 py-2">Update FIR</button>
+                                        <button class="text-accent font-semibold text-sm hover:text-accent-700 transition-smooth">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="space-y-6">
+                    <!-- Quick Actions -->
+                    <div class="card">
+                        <div class="p-6 border-b border-border-light">
+                            <h3 class="text-lg font-inter font-bold text-primary">Quick Actions</h3>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <button class="w-full btn-primary justify-center">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                                </svg>
+                                Create New FIR
+                            </button>
+                            <button class="w-full btn-secondary justify-center">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                                </svg>
+                                Upload Evidence
+                            </button>
+                            <a href="case_management_hub.html" class="w-full btn-accent justify-center inline-flex items-center">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                                View All Cases
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="card">
+                        <div class="p-6 border-b border-border-light">
+                            <h3 class="text-lg font-inter font-bold text-primary">Recent Activity</h3>
+                        </div>
+                        <div class="p-6">
+                            <div class="space-y-4">
+                                <div class="flex items-start space-x-3">
+                                    <div class="w-2 h-2 bg-success rounded-full mt-2"></div>
+                                    <div class="flex-1">
+                                        <p class="text-sm text-primary font-semibold">Case #2025-0801-023 resolved</p>
+                                        <p class="text-xs text-text-secondary">2 hours ago</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <div class="w-2 h-2 bg-warning rounded-full mt-2"></div>
+                                    <div class="flex-1">
+                                        <p class="text-sm text-primary font-semibold">New evidence uploaded to FIR #2025-0804-001</p>
+                                        <p class="text-xs text-text-secondary">4 hours ago</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <div class="w-2 h-2 bg-accent rounded-full mt-2"></div>
+                                    <div class="flex-1">
+                                        <p class="text-sm text-primary font-semibold">Team meeting scheduled for Aug 5</p>
+                                        <p class="text-xs text-text-secondary">6 hours ago</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <div class="w-2 h-2 bg-primary rounded-full mt-2"></div>
+                                    <div class="flex-1">
+                                        <p class="text-sm text-primary font-semibold">FIR #2025-0803-045 assigned to you</p>
+                                        <p class="text-xs text-text-secondary">1 day ago</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Team Collaboration -->
+                    <div class="card">
+                        <div class="p-6 border-b border-border-light">
+                            <h3 class="text-lg font-inter font-bold text-primary">Team Collaboration</h3>
+                        </div>
+                        <div class="p-6">
+                            <div class="space-y-4">
+                                <div class="flex items-center space-x-3">
+                                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?q=80&w=2787&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Officer Smith" class="w-8 h-8 rounded-full object-cover" loading="lazy" onerror="this.src='https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                                    <div class="flex-1">
+                                        <p class="text-sm font-semibold text-primary">Officer Smith</p>
+                                        <p class="text-xs text-success">Online</p>
+                                    </div>
+                                    <button class="text-accent hover:text-accent-700 transition-smooth">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=2787&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Detective Brown" class="w-8 h-8 rounded-full object-cover" loading="lazy" onerror="this.src='https://images.pixabay.com/photo/2016/11/21/12/42/beard-1845166_1280.jpg'; this.onerror=null;" />
+                                    <div class="flex-1">
+                                        <p class="text-sm font-semibold text-primary">Detective Brown</p>
+                                        <p class="text-xs text-text-secondary">Away</p>
+                                    </div>
+                                    <button class="text-accent hover:text-accent-700 transition-smooth">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Sergeant Davis" class="w-8 h-8 rounded-full object-cover" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                    <div class="flex-1">
+                                        <p class="text-sm font-semibold text-primary">Sergeant Davis</p>
+                                        <p class="text-xs text-success">Online</p>
+                                    </div>
+                                    <button class="text-accent hover:text-accent-700 transition-smooth">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Performance Analytics -->
+    <section class="py-8 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="card">
+                <div class="p-6 border-b border-border-light">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-xl font-inter font-bold text-primary">Performance Analytics</h2>
+                        <a href="analytics_reports_data_driven_insights.html" class="text-accent font-semibold hover:text-accent-700 transition-smooth">View Detailed Reports →</a>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Case Resolution Chart -->
+                        <div>
+                            <h3 class="text-lg font-inter font-semibold text-primary mb-4">Case Resolution Trend</h3>
+                            <div class="h-64 bg-primary-50 rounded-lg flex items-center justify-center">
+                                <svg class="w-full h-full p-4" viewBox="0 0 400 200">
+                                    <!-- Chart Background -->
+                                    <rect x="40" y="20" width="320" height="140" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+                                    
+                                    <!-- Grid Lines -->
+                                    <line x1="40" y1="60" x2="360" y2="60" stroke="#f1f5f9" stroke-width="1"/>
+                                    <line x1="40" y1="100" x2="360" y2="100" stroke="#f1f5f9" stroke-width="1"/>
+                                    <line x1="40" y1="140" x2="360" y2="140" stroke="#f1f5f9" stroke-width="1"/>
+                                    
+                                    <!-- Data Line -->
+                                    <polyline points="60,140 120,120 180,100 240,80 300,60 360,40" fill="none" stroke="#27ae60" stroke-width="3"/>
+                                    
+                                    <!-- Data Points -->
+                                    <circle cx="60" cy="140" r="4" fill="#27ae60"/>
+                                    <circle cx="120" cy="120" r="4" fill="#27ae60"/>
+                                    <circle cx="180" cy="100" r="4" fill="#27ae60"/>
+                                    <circle cx="240" cy="80" r="4" fill="#27ae60"/>
+                                    <circle cx="300" cy="60" r="4" fill="#27ae60"/>
+                                    <circle cx="360" cy="40" r="4" fill="#27ae60"/>
+                                    
+                                    <!-- Labels -->
+                                    <text x="60" y="180" text-anchor="middle" class="text-xs fill-current text-text-secondary">Jan</text>
+                                    <text x="120" y="180" text-anchor="middle" class="text-xs fill-current text-text-secondary">Feb</text>
+                                    <text x="180" y="180" text-anchor="middle" class="text-xs fill-current text-text-secondary">Mar</text>
+                                    <text x="240" y="180" text-anchor="middle" class="text-xs fill-current text-text-secondary">Apr</text>
+                                    <text x="300" y="180" text-anchor="middle" class="text-xs fill-current text-text-secondary">May</text>
+                                    <text x="360" y="180" text-anchor="middle" class="text-xs fill-current text-text-secondary">Jun</text>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Case Distribution -->
+                        <div>
+                            <h3 class="text-lg font-inter font-semibold text-primary mb-4">Case Distribution</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <div class="w-4 h-4 bg-error rounded mr-3"></div>
+                                        <span class="text-sm text-text-secondary">High Priority</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span class="text-sm font-semibold text-primary mr-2">3</span>
+                                        <div class="w-20 bg-border-light rounded-full h-2">
+                                            <div class="bg-error h-2 rounded-full" style="width: 25%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <div class="w-4 h-4 bg-warning rounded mr-3"></div>
+                                        <span class="text-sm text-text-secondary">Medium Priority</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span class="text-sm font-semibold text-primary mr-2">5</span>
+                                        <div class="w-20 bg-border-light rounded-full h-2">
+                                            <div class="bg-warning h-2 rounded-full" style="width: 42%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <div class="w-4 h-4 bg-primary rounded mr-3"></div>
+                                        <span class="text-sm text-text-secondary">Normal Priority</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span class="text-sm font-semibold text-primary mr-2">4</span>
+                                        <div class="w-20 bg-border-light rounded-full h-2">
+                                            <div class="bg-primary h-2 rounded-full" style="width: 33%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <div class="w-4 h-4 bg-success rounded mr-3"></div>
+                                        <span class="text-sm text-text-secondary">Resolved</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span class="text-sm font-semibold text-primary mr-2">28</span>
+                                        <div class="w-20 bg-border-light rounded-full h-2">
+                                            <div class="bg-success h-2 rounded-full" style="width: 70%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <svg class="h-8 w-8 text-white mr-3" viewBox="0 0 40 40" fill="currentColor">
+                            <path d="M20 2L4 8v12c0 11 7.6 21.3 16 24 8.4-2.7 16-13 16-24V8L20 2zm-2 28l-6-6 1.4-1.4L18 27.2l8.6-8.6L28 20l-10 10z"/>
+                        </svg>
+                        <div>
+                            <h3 class="text-xl font-inter font-bold">CrimeGuard Pro</h3>
+                            <p class="text-sm opacity-75">Justice Made Accessible</p>
+                        </div>
+                    </div>
+                    <p class="text-primary-200 mb-4">Transforming crime management through transparency, efficiency, and accessibility. Building safer communities through technology.</p>
+                    <div class="flex space-x-4">
+                        <a href="javascript:void(0)" class="text-primary-300 hover:text-white transition-smooth">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-primary-300 hover:text-white transition-smooth">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-primary-300 hover:text-white transition-smooth">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-inter font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="homepage_government_technology_platform.html" class="text-primary-200 hover:text-white transition-smooth">Home</a></li>
+                        <li><a href="authentication_gateway.html" class="text-primary-200 hover:text-white transition-smooth">Login</a></li>
+                        <li><a href="case_management_hub.html" class="text-primary-200 hover:text-white transition-smooth">Case Management</a></li>
+                        <li><a href="document_center_secure_file_management.html" class="text-primary-200 hover:text-white transition-smooth">Documents</a></li>
+                        <li><a href="analytics_reports_data_driven_insights.html" class="text-primary-200 hover:text-white transition-smooth">Reports</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="text-lg font-inter font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="javascript:void(0)" class="text-primary-200 hover:text-white transition-smooth">Help Center</a></li>
+                        <li><a href="javascript:void(0)" class="text-primary-200 hover:text-white transition-smooth">Contact Us</a></li>
+                        <li><a href="javascript:void(0)" class="text-primary-200 hover:text-white transition-smooth">Privacy Policy</a></li>
+                        <li><a href="javascript:void(0)" class="text-primary-200 hover:text-white transition-smooth">Terms of Service</a></li>
+                        <li><a href="javascript:void(0)" class="text-primary-200 hover:text-white transition-smooth">Accessibility</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-primary-700 mt-8 pt-8 text-center">
+                <p class="text-primary-200">&copy; 2025 CrimeGuard Pro. All Rights Reserved. | Building safer communities through technology.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Dropdown -->
+    <div id="notification-dropdown" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-lg shadow-modal border border-border-light z-50">
+        <div class="p-4 border-b border-border-light">
+            <h3 class="text-lg font-inter font-semibold text-primary">Notifications</h3>
+        </div>
+        <div class="max-h-96 overflow-y-auto">
+            <div class="p-4 border-b border-border-light hover:bg-surface transition-smooth">
+                <div class="flex items-start space-x-3">
+                    <div class="w-2 h-2 bg-error rounded-full mt-2"></div>
+                    <div class="flex-1">
+                        <p class="text-sm font-semibold text-primary">High Priority Case Assigned</p>
+                        <p class="text-xs text-text-secondary">FIR #2025-0804-001 requires immediate attention</p>
+                        <p class="text-xs text-text-secondary mt-1">2 minutes ago</p>
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 border-b border-border-light hover:bg-surface transition-smooth">
+                <div class="flex items-start space-x-3">
+                    <div class="w-2 h-2 bg-success rounded-full mt-2"></div>
+                    <div class="flex-1">
+                        <p class="text-sm font-semibold text-primary">Case Resolution Approved</p>
+                        <p class="text-xs text-text-secondary">FIR #2025-0801-023 has been successfully closed</p>
+                        <p class="text-xs text-text-secondary mt-1">1 hour ago</p>
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 hover:bg-surface transition-smooth">
+                <div class="flex items-start space-x-3">
+                    <div class="w-2 h-2 bg-warning rounded-full mt-2"></div>
+                    <div class="flex-1">
+                        <p class="text-sm font-semibold text-primary">Evidence Upload Required</p>
+                        <p class="text-xs text-text-secondary">Missing evidence for FIR #2025-0803-045</p>
+                        <p class="text-xs text-text-secondary mt-1">3 hours ago</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="p-4 border-t border-border-light">
+            <a href="javascript:void(0)" class="text-accent font-semibold text-sm hover:text-accent-700 transition-smooth">View All Notifications</a>
+        </div>
+    </div>
+
+    <!-- User Menu Dropdown -->
+    <div id="user-menu-dropdown" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-modal border border-border-light z-50">
+        <div class="p-4 border-b border-border-light">
+            <p class="text-sm font-semibold text-primary">Officer Johnson</p>
+            <p class="text-xs text-text-secondary">Badge #4521</p>
+        </div>
+        <div class="py-2">
+            <a href="javascript:void(0)" class="block px-4 py-2 text-sm text-text-secondary hover:bg-surface hover:text-primary transition-smooth">Profile Settings</a>
+            <a href="javascript:void(0)" class="block px-4 py-2 text-sm text-text-secondary hover:bg-surface hover:text-primary transition-smooth">Preferences</a>
+            <a href="javascript:void(0)" class="block px-4 py-2 text-sm text-text-secondary hover:bg-surface hover:text-primary transition-smooth">Help & Support</a>
+            <div class="border-t border-border-light my-2"></div>
+            <a href="authentication_gateway.html" class="block px-4 py-2 text-sm text-error hover:bg-error-50 transition-smooth">Sign Out</a>
+        </div>
+    </div>
+
+    <script>
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        function toggleNotifications() {
+            const dropdown = document.getElementById('notification-dropdown');
+            const userMenu = document.getElementById('user-menu-dropdown');
+            
+            dropdown.classList.toggle('hidden');
+            userMenu.classList.add('hidden');
+        }
+
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('user-menu-dropdown');
+            const notifications = document.getElementById('notification-dropdown');
+            
+            dropdown.classList.toggle('hidden');
+            notifications.classList.add('hidden');
+        }
+
+        function toggleFilter() {
+            // Filter functionality would be implemented here
+            console.log('Filter toggle clicked');
+        }
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function(event) {
+            const notificationBtn = event.target.closest('button[onclick="toggleNotifications()"]');
+            const userMenuBtn = event.target.closest('button[onclick="toggleUserMenu()"]');
+            const mobileMenuBtn = event.target.closest('button[onclick="toggleMobileMenu()"]');
+            
+            const notificationDropdown = document.getElementById('notification-dropdown');
+            const userMenuDropdown = document.getElementById('user-menu-dropdown');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            if (!notificationBtn && !notificationDropdown.contains(event.target)) {
+                notificationDropdown.classList.add('hidden');
+            }
+            
+            if (!userMenuBtn && !userMenuDropdown.contains(event.target)) {
+                userMenuDropdown.classList.add('hidden');
+            }
+            
+            if (!mobileMenuBtn && !mobileMenu.contains(event.target)) {
+                mobileMenu.classList.add('hidden');
+            }
+        });
+
+        // Add loading states for buttons
+        document.querySelectorAll('a[href$=".html"], button').forEach(element => {
+            element.addEventListener('click', function() {
+                if (this.getAttribute('href') && this.getAttribute('href').endsWith('.html')) {
+                    this.style.opacity = '0.7';
+                    this.style.pointerEvents = 'none';
+                    setTimeout(() => {
+                        this.style.opacity = '1';
+                        this.style.pointerEvents = 'auto';
+                    }, 1000);
+                }
+            });
+        });
+
+        // Auto-refresh dashboard data (simulation)
+        setInterval(function() {
+            // This would typically fetch new data from the server
+            console.log('Dashboard data refreshed');
+        }, 30000); // Refresh every 30 seconds
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>
